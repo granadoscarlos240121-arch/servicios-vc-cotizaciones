@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14283f"><meta name="description" content="Sistema de cotizaciones y recepción de equipos de SERVICIOS VC">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/logo-servicios-vc.svg" type="image/svg+xml">
+<title>SERVICIOS VC | Cotizaciones</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar"><img src="assets/logo-servicios-vc.svg" alt="SERVICIOS VC" class="brand-logo"><div><strong>SERVICIOS VC</strong><small>CONTROL DE SERVICIOS Y COTIZACIONES</small></div><button id="installBtn" class="ghost small hidden">Instalar</button></header>
+<nav class="tabs"><button class="tab active" data-tab="new">Nueva cotización</button><button class="tab" data-tab="history">Historial</button><button class="tab" data-tab="settings">Datos del negocio</button></nav>
+<main>
+<section id="new" class="panel active">
+<div class="section-heading"><div><p class="eyebrow">DOCUMENTO COMERCIAL</p><h1>Nueva cotización</h1></div><span class="folio" id="folioPreview">VC-0001</span></div>
+<form id="quoteForm">
+<div class="card"><h2>Datos del cliente</h2><div class="fields two"><label>Nombre del cliente *<input id="client" required placeholder="Nombre o razón social"></label><label>Teléfono<input id="phone" inputmode="tel" placeholder="Número de contacto"></label><label class="full">Empresa o domicilio<input id="address" placeholder="Empresa, dirección o ubicación"></label></div></div>
+<div class="card"><h2>Recepción del equipo</h2><div class="fields two"><label>Tipo de equipo<input id="equipment" placeholder="Ej. Revolvedora, compactador, vibrador"></label><label>Marca<input id="brand" placeholder="Ej. Honda, Wacker Neuson"></label><label>Modelo<input id="model" placeholder="Modelo del equipo"></label><label>Potencia (HP)<input id="hp" placeholder="Ej. 5.5 HP"></label><label class="full">Número de serie<input id="serial" placeholder="Número de serie (opcional)"></label><label class="full">Motivo de ingreso al taller<textarea id="reason" rows="2" placeholder="Falla que reporta el cliente o motivo de ingreso"></textarea></label><label class="full">Diagnóstico técnico<textarea id="diagnosis" rows="2" placeholder="Resultado de la revisión técnica (opcional)"></textarea></label></div></div>
+<div class="card"><div class="row-between"><h2>Servicios, refacciones y conceptos</h2><button type="button" id="addItem" class="button secondary">＋ Agregar concepto</button></div><div id="items"></div></div>
+<div class="card"><h2>Condiciones de la cotización</h2><div class="fields two"><label>Vigencia<input id="validity" value="15 días"></label><label>Tiempo estimado de entrega<input id="delivery" placeholder="Ej. 3 días hábiles"></label><label>Anticipo ($)<input id="deposit" type="number" min="0" step="0.01" value="0"></label><label>IVA<select id="vat"><option value="16">Incluir IVA 16%</option><option value="0">Sin IVA</option></select></label><label class="full">Observaciones y condiciones<textarea id="notes" rows="2" placeholder="Garantía, condiciones de pago u observaciones"></textarea></label></div></div>
+<div class="totals card"><div><span>Subtotal</span><strong id="subtotal">$0.00</strong></div><div><span>IVA</span><strong id="tax">$0.00</strong></div><div class="grand"><span>Total</span><strong id="total">$0.00</strong></div><div><span>Anticipo</span><strong id="depositView">$0.00</strong></div><div><span>Saldo</span><strong id="balance">$0.00</strong></div></div>
+<div class="actions"><button type="button" class="button secondary" id="saveBtn">Guardar cotización</button><button type="button" class="button primary" id="pdfBtn">Generar PDF</button></div>
+<p class="hint">Tus cotizaciones se guardan en este dispositivo. Exporta o imprime el PDF para compartirlo.</p>
+</form></section>
+<section id="history" class="panel"><div class="section-heading"><div><p class="eyebrow">REGISTROS GUARDADOS</p><h1>Historial</h1></div></div><div id="historyList" class="card"><p class="muted">Todavía no hay cotizaciones guardadas.</p></div></section>
+<section id="settings" class="panel"><div class="section-heading"><div><p class="eyebrow">PERSONALIZACIÓN</p><h1>Datos del negocio</h1></div></div><div class="card"><div class="fields"><label>Nombre comercial<input id="businessName" value="SERVICIOS VC"></label><label>Teléfono de contacto<input id="businessPhone" placeholder="Tu teléfono"></label><label>Correo electrónico<input id="businessEmail" type="email" placeholder="Tu correo (opcional)"></label><label>Dirección<input id="businessAddress" placeholder="Dirección del negocio (opcional)"></label><label>Frase comercial<input id="tagline" value="Tu equipo en las mejores manos"></label></div><button class="button primary" id="saveSettings">Guardar datos</button><p class="hint">Estos datos aparecerán en tus documentos. Puedes cambiarlos cuando quieras.</p></div></section>
+</main>
+<div id="toast" role="status" class="toast"></div>
+<script src="app.js"></script>
+</body></html>
